@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>AMIGO INVISIVEL 🎁</title>
+<script>
+if(!location.search.includes('v=')){
+  location.replace(location.pathname + '?v=1');
+}
+</script>
+<link rel="icon" href="icone-512.png">
+<link rel="apple-touch-icon" href="icone-512.png">
+<meta property="og:title" content="🎁 AMIGO INVISIVEL">
+<meta property="og:description" content="Entra, cadastra e faz teu sorteio do AMIGO INVISIVEL. Sorteio em 20/12 a partir das 20:00">
+<meta property="og:image" content="https://htecsistema.github.io/amigoX/capa.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#DC2626">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="amigox.css?v=3">
+</head>
+<body>
+<div class="container">
+<header>
+  <b>🎁 AMIGO INVISIVEL</b>
+  <span class="badge-top">● ACESSO POR CÓDIGO</span>
+</header>
+
+<main>
+<section class="left">
+  <div id="boxAcesso">
+  <h2>Meu Acesso</h2>
+  <p class="sub">Digite seu Zap e seu código pra LIBERAR</p>
+  <div class="row2">
+    <div>
+      <label>Digite o seu WhatsApp</label>
+      <input id="fContato" placeholder="(91) 90000-2155" inputmode="tel" maxlength="15" oninput="mascaraZap(this)">
+    </div>
+    <div>
+      <label>Digite o seu Código</label>
+      <input id="fCodigo" placeholder="Ex: we3r98" maxlength="6" style="text-transform:lowercase">
+    </div>
+  </div>
+
+  <div class="row2">
+    <button class="btn btn2" onclick="confirmarCodigo()">🔓 VALIDAR</button>
+    <button class="btn btn2" onclick="limparAcesso()" style="background:#F1F5F9;color:#334155;border:1px solid #E2E8F0">🧹 LIMPAR</button>
+  </div>
+  <button class="btn btn-cadastro" onclick="mostrarCadastro()">✨ QUERO PARTICIPAR DO AMIGO INVISIVEL</button>
+
+ <div id="msg-sistema"></div>
+  <div id="erro-codigo">⚠️ Seu código não confere com o original.</div>
+
+  <hr>
+  <h3>Meus Dados</h3>
+  <div class="row2">
+    <div>
+      <label>Item</label>
+      <input id="fItem" disabled>
+    </div>
+    <div>
+      <label>Data</label>
+      <input id="fData" disabled>
+    </div>
+  </div>
+  <label>Nome do Participante</label><input id="fNome" disabled>
+  <label>Informe o seu Presente Desejado</label><input id="fPresente" disabled>
+
+  <label>Status</label><input id="fStatus" disabled>
+<div id="boxChkVerMeuAmigo" style="display:none;text-align:left">
+  <label style="display:flex;gap:8px;align-items:center;justify-content:flex-start;font-weight:800;font-size:13px;cursor:pointer;margin-top:12px;text-align:left">
+    <input type="checkbox" id="chkVerMeuAmigo" onchange="alternarVerMeuAmigo()" style="width:18px;height:18px;margin:0;flex:none"> 👁️ VER MEU AMIGO
+  </label>
+</div>
+  <div class="row2" style="margin-top:12px">
+    <button class="btn btn3" id="btnSalvar" onclick="salvarPresente()" disabled>💾 SALVAR PRESENTE</button>
+    <button class="btn btn-sorteio" id="btnAmigoX" onclick="meuAmigoX()" disabled>🎲 MEU AMIGO INVISIVEL</button>
+  </div>
+  <button class="btn btn2" id="btnCancelar" onclick="cancelarInscricao()" style="background:#FEE2E2;color:#DC2626;border:1px solid #FCA5A5;margin-top:10px">❌ CANCELAR MINHA INSCRIÇÃO</button>
+  </div>
+
+  <div id="boxCadastro" style="display:none">
+    <h2>✨ Novo Cadastro</h2>
+    <p class="sub">Preencha e ganhe seu código automático no Zap</p>
+    <div id="msg-cadastro" style="display:none;font-size:13px;font-weight:700;margin-top:10px;padding:10px;border-radius:10px;background:#FEE2E2;color:#DC2626"></div>
+    <label>Nome - Digite nome com um sobrenome</label>
+    <input id="cadNome" placeholder="Ex: Maria Silva">
+    <label>Seu WhatsApp - Digite numeros sequencialmente</label>
+    <input id="cadZap" placeholder="(91) 90000-0000" inputmode="tel" maxlength="15">
+    <label>Descreva o presente que gostaria de ganhar</label>
+    <input id="cadPresente" placeholder="Ex: Perfume, Camisa M...">
+
+<div class="row2">
+  <button class="btn btn3" id="btnCadastrar" onclick="cadastrarNovo()">✅ FINALIZAR CADASTRO</button>
+<button type="button" class="btn btn2" onclick="limparCadastro()" style="background:#F1F5F9;color:#334155;border:1px solid #E2E8F0">🧹 LIMPAR</button>
+</div>
+<button class="btn btn2" onclick="voltarAcesso()">← JÁ TENHO CÓDIGO</button>
+
+    <p style="font-size:12px;color:#64748B;text-align:center;margin-top:10px">⏳ Sorteio inicia em <b>20/12 às 20:00</b><br>Querendo, você pode alterar seu presente.</p>
+  </div>
+<div id="modalZapExiste" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center">
+    <p style="font-size:14px;font-weight:700;color:#0F172A;margin:0">⚠️ Esse Zap já está cadastrado e você precisa dele pra receber o seu código de acesso.<br><br>Deseja continuar para o acesso?</p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button onclick="confirmarZapExisteSim()" style="flex:1;background:#16A34A;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800">SIM</button>
+      <button onclick="fecharModalZapExiste()" style="flex:1;background:#F1F5F9;color:#334155;border:1px solid #E2E8F0;padding:12px;border-radius:10px;font-weight:800">NÃO</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="right">
+  <div class="card">
+    <small>✨ RESULTADO</small>
+    <div id="resultado">Aguardando<br>sorteio...</div>
+    <div id="boxPresente">🎁 <b>Presente que ele(a) quer:</b><br><span id="txtPresente"></span></div>
+    <div id="restantes"></div>
+  </div>
+  <div class="box">
+    <div class="box-top"><b>Último sorteado</b><span>SORTEIO X</span></div>
+    <table><tr><th>ITEM</th><th>NOME DO SORTEADO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th></tr>
+    <tr><td id="cItem">-</td><td id="cNome">-</td><td id="cPres">-</td><td><span class="pill" id="cStatus">AGUARDANDO</span></td><td id="cData">-</td></tr></table>
+  </div>
+</section>
+
+<section id="painelAdmin">
+  <h2>📲 Enviar Acesso</h2>
+
+  <!-- 3 CHECKBOX PRA ESCOLHER -->
+<div style="display:flex;gap:16px;align-items:center;margin:12px 0;flex-wrap:nowrap">
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:10px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkEnviar" onchange="alternarListas('chkEnviar')"> 📲 Enviar
+  </label>
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:10px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkCadastro" onchange="alternarListas('chkCadastro')"> 📋 Cadastro
+  </label>
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:10px;cursor:pointer;white-space:nowrap">
+    <input type="checkbox" id="chkSorteio" onchange="alternarListas('chkSorteio')"> 🎁 Sorteio
+  </label>
+</div>
+
+
+  <!-- ENVIAR LISTA - COMEÇA ESCONDIDO -->
+  <div id="boxEnviar" style="display:none">
+    <p>Clica em ENVIAR pra mandar o link + código no Zap de cada um.</p>
+    <div id="listaAdmin"></div>
+  </div>
+
+  <!-- LISTA 1 - COMEÇA ESCONDIDA -->
+  <div id="boxCadastroLista" class="lista-admin" style="display:none">
+    <div class="lista-top">
+      <h3>📋 Lista - Cadastro</h3>
+      <button class="btn-limpar" onclick="limparTabela('tabelaCadastro')">🧹 LIMPAR</button>
+    </div>
+    <input type="text" id="pesquisaCadastro" placeholder="🔍 Pesquisar na lista... nome, zap, presente" oninput="pesquisarLista(this.value,'tabelaCadastro')" style="width:100%;padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;margin:8px 0;font-size:14px;outline:none">
+    <div style="overflow-x:auto">
+      <table class="listview">
+        <thead><tr>
+          <th><input type="checkbox" onclick="marcarTodos(this,'tabelaCadastro')"></th>
+          <th>ITEM</th><th>NOME</th><th>CONTATO</th><th>CÓDIGO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th>
+        </tr></thead>
+        <tbody id="tabelaCadastro"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LISTA 2 - COMEÇA ESCONDIDA -->
+  <div id="boxSorteioLista" class="lista-admin" style="display:none">
+    <div class="lista-top">
+      <h3>🎁 Lista Sorteio</h3>
+      <button class="btn-limpar" onclick="limparTabela('tabelaSorteio')">🧹 LIMPAR</button>
+    </div>
+    <input type="text" id="pesquisaSorteio" placeholder="🔍 Pesquisar na lista... nome, presente, status" oninput="pesquisarLista(this.value,'tabelaSorteio')" style="width:100%;padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;margin:8px 0;font-size:14px;outline:none">
+    <div style="overflow-x:auto">
+      <table class="listview">
+        <thead><tr>
+          <th><input type="checkbox" onclick="marcarTodos(this,'tabelaSorteio')"></th>
+          <th>ITEM</th><th>NOME DO SORTEADO</th><th>PRESENTE</th><th>STATUS</th><th>DATA</th>
+        </tr></thead>
+        <tbody id="tabelaSorteio"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script src="amigox.js?v=1"></script>
+</body>
+</html>
