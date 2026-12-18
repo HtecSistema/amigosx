@@ -139,11 +139,10 @@ if(d.erro && (d.erro.toLowerCase().includes('cadastrado') || d.erro.toLowerCase(
   msgErro.innerText = '⚠️ Você não está cadastrado. Por gentileza, vai no botão verdinho acima e se cadastre';
   msgErro.classList.add('piscando');
 } else {
-  msgErro.innerText = '⚠️ Seu código não confere com o original.';
+  msgErro.innerText = '⚠️ ' + (d.erro || 'Seu código não confere com o original.');
   msgErro.classList.remove('piscando');
 }
 msgErro.style.display='block';
-    document.getElementById('fCodigo').value='';
     document.getElementById('fCodigo').focus();
   }
 }
