@@ -6,8 +6,8 @@ const LINK_APP = "https://htecsistema.github.io/amigoX/";
 const CONTATO_HELIO = "91986032155";
 const ADMINS = ["91986032155", "91985295115", "93992419596", "91981265751"];
 // NOVO - DATA DE LIBERAÇÃO DO SORTEIO - MUDA AQUI
-const DATA_LIBERACAO = new Date("2026-12-20T09:00:00");
-const TEXTO_LIBERACAO = "20/12 a partir das 09:00";
+const DATA_LIBERACAO = new Date("2026-12-20T20:00:00");
+const TEXTO_LIBERACAO = "20/12 a partir das 20:00";
 
 function podeSortear(){
   return new Date() >= DATA_LIBERACAO;
